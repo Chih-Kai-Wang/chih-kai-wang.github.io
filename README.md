@@ -22,11 +22,15 @@ Fonts are self-hosted and the page makes no third-party requests. The Chinese fo
 
 ## The profile README
 
-`src/data/projects.json` (schema version 2) holds every project record, its status, the profile text, competition results and the six pinned projects. After editing it, run:
+`src/data/projects.json` (schema version 2) holds every project record, the profile text, the competition results and the four featured projects. After editing it, run:
 
-- `npm run profile` to regenerate `public/profile/`: the profile README in three languages and its animated SVGs. The Simplified Chinese text is produced from the Traditional text with opencc-js.
+- `npm run profile` to regenerate `public/profile/`: the profile README in three languages and its images. The Simplified Chinese text is produced from the Traditional text with opencc-js.
 - `npm run profile:sync -- --to ../profile` to mirror `public/profile/` into a checkout of the profile repository.
 
-The terminal output on the pinned-project cards lives in `scripts/profile/runs.mjs`. Each block was copied from a real run against the commit it names. When a project changes, re-run the command and paste the new output; do not edit the old one.
+The images use the site's seals and colours. All lettering is drawn as outlines, because an image on GitHub cannot load fonts, and motion stops under `prefers-reduced-motion`.
+
+## Share cards
+
+Each folder in `work/` is a short page about one result or project with its own preview image from `public/assets/cards/`, made for link previews on LinkedIn and elsewhere.
 
 The Pages workflow builds on pull requests and deploys the main branch only after a successful build. `public/examples/rigorgraph/` is the static example linked from the RigorGraph record and its case study.

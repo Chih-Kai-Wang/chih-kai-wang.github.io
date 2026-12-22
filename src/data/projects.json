@@ -1,39 +1,15 @@
 {
   "schemaVersion": 2,
-  "positioning": {
-    "en": "Small Python and TypeScript tools that let you check a claim yourself: the evidence is attached, the limits are written down, and the results that failed stay published.",
-    "zh": "用 Python 與 TypeScript 做的小工具，讓人能自己檢查一個主張：證據附在旁邊，限制寫清楚，失敗的結果也留著。"
-  },
   "pinOrder": [
     "honest-ci",
-    "rigorgraph",
-    "finite-witness-webmcp",
-    "sair-stage2-proof-press",
-    "proofweave-math-lab",
-    "rulediff-negative-result"
+    "native-read",
+    "tw-media-lean",
+    "elfcalc"
   ],
   "profile": {
-    "facts": [
-      {
-        "en": "Taipei, Taiwan",
-        "zh": "台北，台灣"
-      },
-      {
-        "en": "Mathematics Division, Dept. of Mathematics and Information Education, National Taipei University of Education · expected 2028",
-        "zh": "國立臺北教育大學 數學暨資訊教育學系 數學組 · 預計 2028 年畢業"
-      },
-      {
-        "en": "Python · TypeScript · open to software and AI internships",
-        "zh": "Python · TypeScript · 尋找軟體與 AI 實習"
-      }
-    ],
-    "about": {
-      "en": "I am an undergraduate in the Mathematics Division of the Department of Mathematics and Information Education at National Taipei University of Education, in Taipei, and I expect to graduate in 2028. I build small tools that make a claim checkable. One reads a CI test report instead of trusting the exit code. One ties a research claim to the bytes of its evidence. One searches for a counterexample and tells you exactly how far it looked.",
-      "zh": "我是國立臺北教育大學數學暨資訊教育學系數學組的學士生，住在台北，預計 2028 年畢業。我做的是讓一個主張可以被檢查的小工具：一個讀 CI 的測試報告而不是只信退出碼，一個把研究主張綁到證據的位元組上，一個找反例並告訴你它到底搜了多遠。"
-    },
-    "learning": {
-      "en": "I am learning Lean 4 and Mathlib through ProofWeave and the SAIR solver, and reading about formal methods. I am looking for a software engineering or AI internship where tests and evidence decide what ships.",
-      "zh": "我正透過 ProofWeave 與 SAIR 求解器學 Lean 4 和 Mathlib，也在讀形式化方法。我在找一份軟體工程或 AI 的實習，希望在那裡由測試和證據決定什麼可以出貨。"
+    "intro": {
+      "en": "I'm a mathematics undergraduate at National Taipei University of Education, graduating in June 2028. I build AI tools in Python and TypeScript, and I'm looking for a **software engineering or AI internship** in Taipei.",
+      "zh": "我是國立臺北教育大學數學組大三學生，預計 2028 年 6 月畢業。我用 Python 與 TypeScript 開發 AI 工具，正在台北尋找**軟體工程或 AI 實習**。"
     },
     "results": [
       {
@@ -45,7 +21,20 @@
           "en": "152nd of 3,543 teams (top 4.29%), solo. A 4B model trains on each puzzle at test time and a 27B model writes programs; adding the second channel scored 29.17 on the private leaderboard against 20.00 without it.",
           "zh": "3,543 隊中第 152 名（前 4.29%），單人參賽。4B 模型針對每一題當場訓練，27B 模型寫程式解題；加入第二路後，私榜分數是 29.17，只有第一路是 20.00。"
         },
-        "url": "https://github.com/Chih-Kai-Wang/arc-agi-2-silver-v13-progsynth"
+        "url": "https://github.com/Chih-Kai-Wang/arc-agi-2-silver-v13-progsynth",
+        "id": "arc",
+        "card": {
+          "en": [
+            "ARC Prize 2026, Kaggle silver medal",
+            "152",
+            "of 3,543 teams, solo"
+          ],
+          "zh": [
+            "ARC Prize 2026，Kaggle 銀牌",
+            "152",
+            "3,543 隊中的名次"
+          ]
+        }
       },
       {
         "title": {
@@ -56,77 +45,29 @@
           "en": "14th of 294 teams on the main leaderboard published 4 October 2026, tied with others on 193 of 200. Every answer is a Lean-checked proof or a finite counterexample.",
           "zh": "2026 年 10 月 4 日公布的官方主榜上，294 隊中第 14 名，200 題答對 193 題，與同分隊伍並列。每個答案都是 Lean 檢查過的證明，或一個有限反例。"
         },
-        "url": "https://github.com/Chih-Kai-Wang/sair-stage2-proof-press"
-      }
-    ],
-    "method": [
-      {
-        "title": {
-          "en": "Frame",
-          "zh": "設定框架"
-        },
-        "body": {
-          "en": "I write down the question, where it stops, and what would count as done: which tests, which replay, which hash.",
-          "zh": "我先寫下問題、它的邊界，以及做到什麼才算完成：哪些測試、哪個重播、哪個雜湊。"
-        }
-      },
-      {
-        "title": {
-          "en": "Execute",
-          "zh": "執行"
-        },
-        "body": {
-          "en": "Claude Code and Codex, including Codex Cloud, write most of the code, tests and documentation. Models from different families review each other's work, and extensive tests check that the result runs correctly. Most lines in these repositories were typed by an agent. Every claim in them is mine.",
-          "zh": "Claude Code 與 Codex（包括 Codex Cloud）寫大部分的程式、測試與文件。不同家族的模型互相審查，再以大量測試確認成果運作正常。這些 repo 裡大多數的程式行是 agent 打出來的；裡面每一個主張都由我負責。"
-        }
-      },
-      {
-        "title": {
-          "en": "Decide",
-          "zh": "決定"
-        },
-        "body": {
-          "en": "Evidence decides, not confidence: tests, independent replay checkers, content hashes. A result that went against me is published with the same care as one that went my way.",
-          "zh": "決定的是證據，不是信心：測試、獨立的重播檢查器、內容雜湊。不如預期的結果和如預期的結果一樣，用同樣的標準公開。"
+        "url": "https://github.com/Chih-Kai-Wang/sair-stage2-proof-press",
+        "id": "sair",
+        "card": {
+          "en": [
+            "SAIR Mathematics Distillation, Stage 2",
+            "14",
+            "of 294 teams"
+          ],
+          "zh": [
+            "SAIR 數學蒸餾挑戰賽，第二階段",
+            "14",
+            "294 隊中的名次"
+          ]
         }
       }
     ],
-    "methodNote": {
-      "en": "This profile README is rendered from one catalog file. If the two ever disagree, the build fails.",
-      "zh": "這份個人頁 README 由一份目錄檔產生。兩者一旦不一致，建置就會失敗。"
-    },
-    "filmsIntro": {
-      "en": "Three works from October 2026 in which the film, the music and the cut are all source code. Each repository documents its pipeline and what it could not do.",
-      "zh": "2026 年 10 月的三件作品，畫面、音樂與剪接全部是原始碼。每個 repo 都記錄了製作流程，也記錄了做不到的事。"
-    },
-    "negativesIntro": {
-      "en": "The results that went against my hopes stay public, with the same saved outputs and hashes as the ones that worked.",
-      "zh": "沒有照我期望走的結果也公開在這裡，附的輸出與雜湊和成功的結果一模一樣。"
-    },
     "now": {
-      "asOf": "2026-12",
-      "items": [
-        {
-          "en": "Looking for a software engineering or AI internship.",
-          "zh": "正在找軟體工程或 AI 實習。"
-        },
-        {
-          "en": "Competing in Santa 2026, Google verifiable quantum circuit compilation and Physical-Engineering's Last Exam.",
-          "zh": "正在參加 Santa 2026、Google 可驗證量子電路編譯與 Physical-Engineering's Last Exam。"
-        },
-        {
-          "en": "Finished ARC Prize 2026 with a Kaggle silver medal.",
-          "zh": "ARC Prize 2026 結束，拿到 Kaggle 銀牌。"
-        },
-        {
-          "en": "Closed tw-media-lean's observation of the 2026 local elections, with 561,173 articles scored.",
-          "zh": "tw-media-lean 完成 2026 地方選舉的觀察，累計評分 561,173 篇報導。"
-        },
-        {
-          "en": "Learning Lean 4 and Mathlib through ProofWeave and SAIR.",
-          "zh": "透過 ProofWeave 與 SAIR 學 Lean 4 與 Mathlib。"
-        }
-      ]
+      "en": "Now competing in Santa 2026, Google Quantum AI's verifiable circuit compilation and Physical-Engineering's Last Exam.",
+      "zh": "目前參賽中：Santa 2026、Google Quantum AI 可驗證量子電路編譯、Physical-Engineering's Last Exam。"
+    },
+    "method": {
+      "en": "I build with Claude Code and Codex, and they write most of the code. Models from different families review each other's work, and extensive tests check that the result runs correctly. Results that failed are published too.",
+      "zh": "我用 Claude Code 與 Codex 開發，大部分程式由它們撰寫。不同家族的模型互相審查，再以大量測試確認成果運作正常。失敗的結果也會公開。"
     },
     "contributions": [
       {
@@ -212,7 +153,24 @@
       "descZh": "HonestCI 是一個命令列工具兼 GitHub Action，包住你的測試指令，然後檢查它留下的 JUnit 報告：報告必須存在、必須是這次新產生的，測試數也不能比預設分支上的可信基線少。它抓的是「一個測試都沒跑卻亮綠燈」的情況，不評斷測試本身寫得好不好。",
       "descEn": "HonestCI is a command-line tool and GitHub Action that wraps your test command and checks the JUnit report it leaves behind. The report must exist, must be fresh, and must not count fewer tests than a trusted baseline from the default branch. It catches jobs that pass with zero tests run. It says nothing about whether the tests themselves are any good.",
       "repo": "https://github.com/Chih-Kai-Wang/honest-ci",
-      "links": []
+      "links": [],
+      "tech": "TypeScript",
+      "short": {
+        "en": "Stops CI runs that pass without running the tests you expected. On npm and the GitHub Marketplace.",
+        "zh": "擋下「沒跑到預期測試卻通過」的 CI。已上架 npm 與 GitHub Marketplace。"
+      },
+      "card": {
+        "en": [
+          "Open-source CI check",
+          "HonestCI",
+          "No tests run, no green light"
+        ],
+        "zh": [
+          "開源工具",
+          "HonestCI",
+          "沒跑測試，就不給過"
+        ]
+      }
     },
     {
       "name": "RigorGraph",
@@ -268,7 +226,24 @@
       "descEn": "NativeRead translates web pages, PDFs, code comments and text inside images while keeping the original type and layout. It is a browser extension with iOS, macOS and Android builds, runs on your own model key, and streams paragraph by paragraph.",
       "repo": "https://github.com/Chih-Kai-Wang/native-read",
       "live": "https://chih-kai-wang.github.io/native-read/",
-      "links": []
+      "links": [],
+      "tech": "JavaScript",
+      "short": {
+        "en": "Translates web pages, PDFs and text inside images while keeping the layout. Browser, iOS, macOS and Android.",
+        "zh": "翻譯網頁、PDF 與圖片裡的文字並保留版面。有瀏覽器、iOS、macOS 與 Android 版。"
+      },
+      "card": {
+        "en": [
+          "Translation tool",
+          "NativeRead",
+          "New language, same layout"
+        ],
+        "zh": [
+          "翻譯工具",
+          "NativeRead",
+          "換了語言，版面不動"
+        ]
+      }
     },
     {
       "name": "elfcalc",
@@ -278,7 +253,24 @@
       "descEn": "elfcalc is an exact replay engine for the Kaggle Santa 2026 puzzle, written in Rust and compiled to WebAssembly. It checks a whole submission in about 10 ms and steps through a program in the browser.",
       "repo": "https://github.com/Chih-Kai-Wang/elfcalc",
       "live": "https://chih-kai-wang.github.io/elfcalc/",
-      "links": []
+      "links": [],
+      "tech": "Rust, WebAssembly",
+      "short": {
+        "en": "An exact replay engine for the Kaggle Santa 2026 puzzle that also runs in the browser.",
+        "zh": "Kaggle Santa 2026 題目的精確重播引擎，也能在瀏覽器裡執行。"
+      },
+      "card": {
+        "en": [
+          "elfcalc",
+          "10 ms",
+          "to check 1,000 programs"
+        ],
+        "zh": [
+          "elfcalc",
+          "10 ms",
+          "檢查完 1,000 支程式"
+        ]
+      }
     },
     {
       "name": "Finite Witness",
@@ -387,7 +379,24 @@
       "descEn": "tw-media-lean measures the tone of political coverage at 13 Taiwanese news outlets from 2012 to 2026. A language model labelled about 14,000 articles, then a small model took over; 561,173 articles are scored so far, with every method and check published.",
       "repo": "https://github.com/Chih-Kai-Wang/tw-media-lean",
       "live": "https://chih-kai-wang.github.io/tw-media-lean/",
-      "links": []
+      "links": [],
+      "tech": "Python",
+      "short": {
+        "en": "Measures the tone of political coverage at 13 Taiwanese outlets, using a small model trained on language-model labels.",
+        "zh": "以語言模型標註訓練小模型，量測 13 家台灣媒體的政治報導語氣。"
+      },
+      "card": {
+        "en": [
+          "tw-media-lean",
+          "561,173",
+          "news articles, 13 outlets"
+        ],
+        "zh": [
+          "tw-media-lean",
+          "561,173",
+          "篇新聞，13 家台灣媒體"
+        ]
+      }
     },
     {
       "name": "TokenScope",

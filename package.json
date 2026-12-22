@@ -13,15 +13,13 @@
   },
   "dependencies": {
     "@fontsource-variable/chiron-sung-hk": "^5.3.2",
-    "@fontsource-variable/noto-sans-sc": "^5.3.0",
-    "@fontsource-variable/noto-sans-tc": "^5.3.0",
     "@fontsource/chiron-hei-hk": "^5.3.3",
     "@fontsource/instrument-sans": "^5.3.1",
-    "@fontsource/young-serif": "^5.3.1",
-    "jetbrains-mono": "^1.0.6"
+    "@fontsource/young-serif": "^5.3.1"
   },
   "devDependencies": {
-    "@fontsource/noto-sans-symbols-2": "^5.3.0",
+    "@fontsource-variable/noto-sans-sc": "^5.3.2",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
     "fontkit": "^2.0.4",
     "opencc-js": "^1.4.2",
     "subset-font": "^2.9.0",
