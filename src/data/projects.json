@@ -35,6 +35,30 @@
       "en": "I am learning Lean 4 and Mathlib through ProofWeave and the SAIR solver, and reading about formal methods. I am looking for a software engineering or AI internship where tests and evidence decide what ships.",
       "zh": "我正透過 ProofWeave 與 SAIR 求解器學 Lean 4 和 Mathlib，也在讀形式化方法。我在找一份軟體工程或 AI 的實習，希望在那裡由測試和證據決定什麼可以出貨。"
     },
+    "results": [
+      {
+        "title": {
+          "en": "Kaggle silver medal, ARC Prize 2026 (ARC-AGI-2)",
+          "zh": "Kaggle 銀牌，ARC Prize 2026（ARC-AGI-2）"
+        },
+        "body": {
+          "en": "152nd of 3,543 teams (top 4.29%), solo. A 4B model trains on each puzzle at test time and a 27B model writes programs; adding the second channel scored 29.17 on the private leaderboard against 20.00 without it.",
+          "zh": "3,543 隊中第 152 名（前 4.29%），單人參賽。4B 模型針對每一題當場訓練，27B 模型寫程式解題；加入第二路後，私榜分數是 29.17，只有第一路是 20.00。"
+        },
+        "url": "https://github.com/Chih-Kai-Wang/arc-agi-2-silver-v13-progsynth"
+      },
+      {
+        "title": {
+          "en": "SAIR Mathematics Distillation Challenge, Stage 2",
+          "zh": "SAIR 數學蒸餾挑戰賽，第二階段"
+        },
+        "body": {
+          "en": "14th of 294 teams on the main leaderboard published 4 October 2026, tied with others on 193 of 200. Every answer is a Lean-checked proof or a finite counterexample.",
+          "zh": "2026 年 10 月 4 日公布的官方主榜上，294 隊中第 14 名，200 題答對 193 題，與同分隊伍並列。每個答案都是 Lean 檢查過的證明，或一個有限反例。"
+        },
+        "url": "https://github.com/Chih-Kai-Wang/sair-stage2-proof-press"
+      }
+    ],
     "method": [
       {
         "title": {
@@ -52,8 +76,8 @@
           "zh": "執行"
         },
         "body": {
-          "en": "Claude Code and Codex, including Codex Cloud, write most of the code, tests and documentation in branches that I review. Most lines in these repositories were typed by an agent. Every claim in them is mine.",
-          "zh": "Claude Code 與 Codex（包括 Codex Cloud）在我審閱的分支上寫大部分的程式、測試與文件。這些 repo 裡大多數的程式行是 agent 打出來的；裡面每一個主張都由我負責。"
+          "en": "Claude Code and Codex, including Codex Cloud, write most of the code, tests and documentation. Models from different families review each other's work, and extensive tests check that the result runs correctly. Most lines in these repositories were typed by an agent. Every claim in them is mine.",
+          "zh": "Claude Code 與 Codex（包括 Codex Cloud）寫大部分的程式、測試與文件。不同家族的模型互相審查，再以大量測試確認成果運作正常。這些 repo 裡大多數的程式行是 agent 打出來的；裡面每一個主張都由我負責。"
         }
       },
       {
@@ -68,8 +92,8 @@
       }
     ],
     "methodNote": {
-      "en": "This site and the GitHub profile README are rendered from one catalog file. If they ever disagree, the build fails.",
-      "zh": "這個網站和 GitHub 個人頁的 README 由同一份目錄檔產生。兩者一旦不一致，建置就會失敗。"
+      "en": "This profile README is rendered from one catalog file. If the two ever disagree, the build fails.",
+      "zh": "這份個人頁 README 由一份目錄檔產生。兩者一旦不一致，建置就會失敗。"
     },
     "filmsIntro": {
       "en": "Three works from October 2026 in which the film, the music and the cut are all source code. Each repository documents its pipeline and what it could not do.",
@@ -80,27 +104,23 @@
       "zh": "沒有照我期望走的結果也公開在這裡，附的輸出與雜湊和成功的結果一模一樣。"
     },
     "now": {
-      "asOf": "2026-11",
+      "asOf": "2026-12",
       "items": [
         {
-          "en": "Published agentconf-audit, a static security audit of AI-agent configuration, and used it to tighten my own Codex and Claude Code settings.",
-          "zh": "發布 agentconf-audit，對 AI agent 設定檔做靜態安全稽核，並用它收緊了自己的 Codex 與 Claude Code 設定。"
+          "en": "Looking for a software engineering or AI internship.",
+          "zh": "正在找軟體工程或 AI 實習。"
         },
         {
-          "en": "Released three works made entirely as code: ORACLE, The Disease Called AI and world.execute(me).",
-          "zh": "發布三件完全以程式完成的作品：卜 ORACLE、病名為AI、world.execute(me)。"
+          "en": "Competing in Santa 2026, Google verifiable quantum circuit compilation and Physical-Engineering's Last Exam.",
+          "zh": "正在參加 Santa 2026、Google 可驗證量子電路編譯與 Physical-Engineering's Last Exam。"
         },
         {
-          "en": "Re-ran Goedel-Prover-V2-8B on miniF2F with its own pipeline: 201/244 against the paper's 84.6%, and reported a dataset mismatch upstream.",
-          "zh": "用官方流程重跑 Goedel-Prover-V2-8B 的 miniF2F：201/244，論文為 84.6%；資料集不一致已回報上游。"
+          "en": "Finished ARC Prize 2026 with a Kaggle silver medal.",
+          "zh": "ARC Prize 2026 結束，拿到 Kaggle 銀牌。"
         },
         {
-          "en": "Froze the RuleDiff negative result as a technical report; the RuleShift-Web manuscript has not yet been submitted.",
-          "zh": "把 RuleDiff 的負面結果凍結成技術報告；RuleShift-Web 的論文尚未投稿。"
-        },
-        {
-          "en": "Two upstream fixes merged, in DeepSeek Harness Desktop and dsh-engram.",
-          "zh": "兩個上游修正已合併：DeepSeek Harness Desktop 與 dsh-engram。"
+          "en": "Closed tw-media-lean's observation of the 2026 local elections, with 561,173 articles scored.",
+          "zh": "tw-media-lean 完成 2026 地方選舉的觀察，累計評分 561,173 篇報導。"
         },
         {
           "en": "Learning Lean 4 and Mathlib through ProofWeave and SAIR.",
@@ -109,6 +129,51 @@
       ]
     },
     "contributions": [
+      {
+        "repo": "HKUDS/DeepTutor",
+        "url": "https://github.com/HKUDS/DeepTutor/pull/2869",
+        "merged": "2026-11-28",
+        "title": {
+          "en": "Bind recovery settlement to the lesson evidence ID instead of the path version.",
+          "zh": "把補救結算綁定到課程證據 ID，不再綁路徑版本。"
+        }
+      },
+      {
+        "repo": "HKUDS/DeepTutor",
+        "url": "https://github.com/HKUDS/DeepTutor/pull/2866",
+        "merged": "2026-11-28",
+        "title": {
+          "en": "Stop a same-turn grading retry loop on unreadable choices.",
+          "zh": "遇到無法辨識的選項時，停止同一輪內的重複評分。"
+        }
+      },
+      {
+        "repo": "cshariq/Sapphire",
+        "url": "https://github.com/cshariq/Sapphire/pull/207",
+        "merged": "2026-10-21",
+        "title": {
+          "en": "Use macOS's native charge limit on gated firmware instead of cutting the adapter.",
+          "zh": "在受限的韌體上改用 macOS 原生充電上限，不再切斷供電。"
+        }
+      },
+      {
+        "repo": "cshariq/Sapphire",
+        "url": "https://github.com/cshariq/Sapphire/pull/204",
+        "merged": "2026-10-19",
+        "title": {
+          "en": "Restore external power when the client disconnects or the helper exits.",
+          "zh": "用戶端斷線或輔助程式結束時，恢復外部供電。"
+        }
+      },
+      {
+        "repo": "chasey-myagi/Sapphire",
+        "url": "https://github.com/chasey-myagi/Sapphire/pull/21",
+        "merged": "2026-10-17",
+        "title": {
+          "en": "Add a Traditional Chinese (Taiwan) localisation.",
+          "zh": "加入繁體中文（台灣）介面。"
+        }
+      },
       {
         "repo": "dsh-tauri/deepseek-harness-desktop",
         "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/pull/740",
@@ -190,9 +255,29 @@
       "name": "agentconf-audit",
       "kind": "tool",
       "status": "v0.1.0, static analysis only",
-      "descZh": "agentconf-audit 讀 AI coding agent 的設定檔（Claude Code、Claude Desktop、MCP server、Codex），指出那些把權力交得太多的設定：不設限的 shell 允許清單、關掉的審批、每次啟動都重新下載的未釘版套件、直接寫進檔案的憑證、對整個檔案系統的信任。它有 21 條規則，每條都寫明理由，也寫明自己看不到什麼。每個發現都指出確切的 key、附上遮蔽過的片段；報告帶一個 SHA-256，verify 指令可以重算。72 個測試、10 組合成 fixture 與凍結的預期報告、零執行期依賴。它不讀 hook 腳本、不連 MCP server，目前也只有我自己審過。",
-      "descEn": "agentconf-audit reads the configuration files of AI coding agents (Claude Code, Claude Desktop, MCP servers, Codex) and reports the settings that hand an agent more power than intended: unrestricted shell allow-lists, approval switched off, unpinned packages fetched on every start, credentials written into the file, trust granted to the whole filesystem. There are 21 rules, each with a reason and a statement of what it cannot see. Every finding names the exact key and shows a redacted excerpt, and the report carries a SHA-256 that the verify command recomputes. It has 72 tests, 10 synthetic fixtures with frozen expected reports and no runtime dependencies. It does not read hook scripts or connect to MCP servers, and nobody but me has reviewed it yet.",
+      "descZh": "agentconf-audit 讀 AI coding agent 的設定檔（Claude Code、Claude Desktop、MCP server、Codex），指出那些把權力交得太多的設定：不設限的 shell 允許清單、關掉的審批、每次啟動都重新下載的未釘版套件、直接寫進檔案的憑證、對整個檔案系統的信任。它有 21 條規則，每條都寫明理由，也寫明自己看不到什麼。每個發現都指出確切的 key、附上遮蔽過的片段；報告帶一個 SHA-256，verify 指令可以重算。72 個測試、10 組合成 fixture 與凍結的預期報告、零執行期依賴。它不讀 hook 腳本、不連 MCP server，目前還沒有外部的人審過。",
+      "descEn": "agentconf-audit reads the configuration files of AI coding agents (Claude Code, Claude Desktop, MCP servers, Codex) and reports the settings that hand an agent more power than intended: unrestricted shell allow-lists, approval switched off, unpinned packages fetched on every start, credentials written into the file, trust granted to the whole filesystem. There are 21 rules, each with a reason and a statement of what it cannot see. Every finding names the exact key and shows a redacted excerpt, and the report carries a SHA-256 that the verify command recomputes. It has 72 tests, 10 synthetic fixtures with frozen expected reports and no runtime dependencies. It does not read hook scripts or connect to MCP servers, and it has had no outside review yet.",
       "repo": "https://github.com/Chih-Kai-Wang/agentconf-audit",
+      "links": []
+    },
+    {
+      "name": "NativeRead",
+      "kind": "tool",
+      "status": "v2.9.2",
+      "descZh": "翻譯網頁、PDF、程式碼註解與圖片裡的文字，同時保留原本的字體與版面。有瀏覽器擴充功能，也有 iOS、macOS 與 Android 版。用你自己的模型金鑰，逐段串流譯文。",
+      "descEn": "NativeRead translates web pages, PDFs, code comments and text inside images while keeping the original type and layout. It is a browser extension with iOS, macOS and Android builds, runs on your own model key, and streams paragraph by paragraph.",
+      "repo": "https://github.com/Chih-Kai-Wang/native-read",
+      "live": "https://chih-kai-wang.github.io/native-read/",
+      "links": []
+    },
+    {
+      "name": "elfcalc",
+      "kind": "tool",
+      "status": "v0.1",
+      "descZh": "Kaggle Santa 2026 題目的精確重播引擎，用 Rust 寫成，也編譯成 WebAssembly。約 10 毫秒檢查完整份提交，並能在瀏覽器裡一步步看程式怎麼算。",
+      "descEn": "elfcalc is an exact replay engine for the Kaggle Santa 2026 puzzle, written in Rust and compiled to WebAssembly. It checks a whole submission in about 10 ms and steps through a program in the browser.",
+      "repo": "https://github.com/Chih-Kai-Wang/elfcalc",
+      "live": "https://chih-kai-wang.github.io/elfcalc/",
       "links": []
     },
     {
@@ -292,6 +377,16 @@
         "en": "P-Bench and StatQA did not improve; only my own simulator benchmark moved.",
         "zh": "P-Bench 與 StatQA 沒有改善；只有我自己的模擬基準有變化。"
       },
+      "links": []
+    },
+    {
+      "name": "tw-media-lean",
+      "kind": "research",
+      "status": "observation closed December 2026",
+      "descZh": "量測 13 家台灣新聞媒體在 2012 至 2026 年間的政治報導語氣。語言模型先標註約 1.4 萬篇，再訓練小模型接手，至今處理 561,173 篇，方法與檢驗全部公開。",
+      "descEn": "tw-media-lean measures the tone of political coverage at 13 Taiwanese news outlets from 2012 to 2026. A language model labelled about 14,000 articles, then a small model took over; 561,173 articles are scored so far, with every method and check published.",
+      "repo": "https://github.com/Chih-Kai-Wang/tw-media-lean",
+      "live": "https://chih-kai-wang.github.io/tw-media-lean/",
       "links": []
     },
     {

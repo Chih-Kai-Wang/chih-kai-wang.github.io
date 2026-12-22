@@ -87,7 +87,7 @@
     },
     "method": {
       "title": "The human frames; agents execute; evidence decides.",
-      "branch": "agents work in branches I review",
+      "branch": "models review each other, tests decide",
       "tools": "Claude Code · Codex · Codex Cloud · GitHub Actions · pytest / vitest · Lean 4"
     },
     "films": {
@@ -230,7 +230,7 @@
     },
     "method": {
       "title": "人設定框架，agent 執行，證據決定。",
-      "branch": "agent 在我審閱的分支上工作",
+      "branch": "模型互相審查，由測試把關",
       "tools": "Claude Code · Codex · Codex Cloud · GitHub Actions · pytest / vitest · Lean 4"
     },
     "films": {

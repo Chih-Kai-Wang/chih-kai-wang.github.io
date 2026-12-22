@@ -1,0 +1,8 @@
+@import "@fontsource/young-serif/400.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/600.css";
+@import "@fontsource-variable/chiron-sung-hk/index.css";
+/* the page's own Chinese characters, from scripts/subset-fonts.py */
+@font-face { font-family: "Page Sung"; font-weight: 800; font-display: swap; src: url("./fonts/sung-800.woff2") format("woff2"); }
+@font-face { font-family: "Page Hei"; font-weight: 400; font-display: swap; src: url("./fonts/hei-400.woff2") format("woff2"); }
+@font-face { font-family: "Page Hei"; font-weight: 600; font-display: swap; src: url("./fonts/hei-600.woff2") format("woff2"); }

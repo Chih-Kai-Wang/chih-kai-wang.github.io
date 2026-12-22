@@ -37,6 +37,8 @@ for (const key of ['about', 'learning', 'methodNote', 'filmsIntro', 'negativesIn
 if (!profile.now || !/^\d{4}-(0[1-9]|1[0-2])$/.test(profile.now.asOf)) fail('profile.now.asOf must be YYYY-MM');
 if (!Array.isArray(profile.now.items)) fail('profile.now.items must be an array');
 profile.now.items.forEach((item, i) => lang(item, `profile.now.items[${i}]`));
+if (!Array.isArray(profile.results) || !profile.results.length) fail('profile.results must be a non-empty array');
+profile.results.forEach((r, i) => { lang(r.title, `profile.results[${i}].title`); lang(r.body, `profile.results[${i}].body`); https(r.url, `profile.results[${i}].url`); });
 if (!Array.isArray(profile.contributions)) fail('profile.contributions must be an array');
 profile.contributions.forEach((c, i) => {
   if (!text(c.repo)) fail(`contributions[${i}].repo`);
@@ -82,7 +84,7 @@ const STRINGS = {
   en: {
     other: '<b>English</b> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a>',
     links: `<a href="${SITE}?lang=en">Portfolio</a> · <a href="${SITE}Chih-Kai-Wang-CV.pdf">CV (PDF)</a> · <a href="mailto:f0909172434@gmail.com">Email</a>`,
-    selected: 'Selected work', films: 'Films made as code', negatives: 'Negative results, kept', how: 'How I work',
+    results: 'Competition results', selected: 'Selected work', films: 'Films made as code', negatives: 'Negative results, kept', how: 'How I work',
     now: (d) => `Now · ${d}`, merged: 'Merged upstream', caseStudy: 'case study', watch: 'Watch',
     runsNote: 'Each terminal replays a real run against the commit it names. The output was copied from that run, not written by hand.',
     everything: (n) => `<b>Everything else</b> — ${n} more records`,
@@ -93,8 +95,8 @@ const STRINGS = {
   },
   zh: {
     other: '<a href="README.md">English</a> · <b>繁體中文</b> · <a href="README.zh-CN.md">简体中文</a>',
-    links: `<a href="${SITE}?lang=zh-Hant">作品集</a> · <a href="${SITE}Chih-Kai-Wang-CV.pdf">履歷 PDF</a> · <a href="mailto:f0909172434@gmail.com">Email</a>`,
-    selected: '精選作品', films: '以程式完成的影片', negatives: '留下來的負面結果', how: '我怎麼工作',
+    links: `<a href="${SITE}?lang=zh-Hant">作品集</a> · <a href="${SITE}Chih-Kai-Wang-CV-zh.pdf">履歷 PDF</a> · <a href="mailto:f0909172434@gmail.com">Email</a>`,
+    results: '競賽成績', selected: '精選作品', films: '以程式完成的影片', negatives: '留下來的負面結果', how: '我怎麼工作',
     now: (d) => `近況 · ${d}`, merged: '已合併的上游貢獻', caseStudy: '案例', watch: '觀看',
     runsNote: '每個終端機畫面都重播一次對指定 commit 的真實執行。輸出是從那次執行複製來的，不是手寫的。',
     everything: (n) => `<b>其他作品</b> — 還有 ${n} 筆記錄`,
@@ -125,6 +127,7 @@ function renderReadme(loc) {
   const sections = [
     pic(`hero-${loc}`, s.heroAlt, '100%'),
     `<p>${s.other} &nbsp;│&nbsp; ${s.links}</p>`,
+    `## ${s.results}\n\n${profile.results.map((x) => `- **[${x.title[L]}](${x.url})** — ${x.body[L]}`).join('\n')}`,
     `## ${s.selected}\n\n<p>\n${cards.join('\n')}\n</p>\n\n<sub>${s.runsNote}</sub>`,
     `## ${s.films}\n\n${profile.filmsIntro[L]}\n\n<p>\n${players.join('\n')}\n</p>\n\n${films.map((p) => `- **[${p.name}](${p.repo})** — ${desc(p)} \`${p.made}\` · [▶ ${s.watch}](${p.watch})`).join('\n')}`,
     `## ${s.negatives}\n\n${profile.negativesIntro[L]}\n\n${negatives.map((p) => `- ✗ **[${p.name}](${p.repo})** — ${p.negative[L]}`).join('\n')}`,
@@ -142,7 +145,7 @@ function renderReadme(loc) {
 const toLocale = (loc) => (loc === 'zh-CN' ? toCn : (x) => x);
 const uiFor = (loc) => (loc === 'en' ? ui.en : ui['zh-Hant']);
 const zhTw = renderReadme('zh-TW');
-const zhCn = toCn(zhTw).replace(toCn(STRINGS.zh.other), '<a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>简体中文</b>').replaceAll('-zh-TW-', '-zh-CN-').replaceAll('lang=zh-Hant', 'lang=zh-Hans');
+const zhCn = toCn(zhTw).replace(toCn(STRINGS.zh.other), '<a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>简体中文</b>').replaceAll('-zh-TW-', '-zh-CN-');
 if (!zhCn.includes('<b>简体中文</b>')) throw new Error('zh-CN language line was not substituted');
 const outputs = { 'README.md': renderReadme('en'), 'README.zh-TW.md': zhTw, 'README.zh-CN.md': zhCn };
 for (const theme of ['dark', 'light']) {
