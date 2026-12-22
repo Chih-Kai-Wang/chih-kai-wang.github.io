@@ -1,4 +1,4 @@
-"""Subset the Chinese fonts to the characters index.html uses, so the page stays light.
+"""Subset the Chinese fonts to the characters the pages use, so the page stays light.
 
 Run after `npm ci` whenever the page's Chinese text changes (needs fonttools and brotli):
     python scripts/subset-fonts.py
@@ -12,7 +12,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
-TEXT = {c for c in (ROOT / 'index.html').read_text(encoding='utf8') if ord(c) > 0x2E7F}
+PAGES = [ROOT / 'index.html', *ROOT.glob('work/*/index.html')]
+TEXT = {c for page in PAGES for c in page.read_text(encoding='utf8') if ord(c) > 0x2E7F}
 DROP = ('GSUB', 'GPOS', 'GDEF', 'BASE', 'vhea', 'vmtx', 'VORG', 'STAT', 'DSIG', 'gasp', 'avar')
 
 

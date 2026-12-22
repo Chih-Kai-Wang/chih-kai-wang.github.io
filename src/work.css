@@ -1,0 +1,10 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffd9c6,#2b0818);--ink:light-dark(#3d0a22,#ffdfd0);--hot:light-dark(#d92f10,#ff7a55)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Instrument Sans","Page Hei","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+nav,main{max-width:920px;margin:auto;padding:0 20px}nav{padding-block:18px;font-size:22px}nav a{text-decoration:none}
+.d,h1{font-family:"Young Serif","Page Sung","Chiron Sung HK Variable","Noto Serif TC",serif;font-weight:800;font-variant-numeric:lining-nums}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.2;margin:36px 0 20px;text-wrap:balance}
+main{padding-bottom:80px}img{display:block;width:100%;height:auto;border-radius:6px}
+p{margin:0 0 16px;max-width:38em}a{color:inherit;text-underline-offset:.22em}a:hover{color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.links a{padding:9px 20px;border:1px solid;border-radius:24px;text-decoration:none;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
