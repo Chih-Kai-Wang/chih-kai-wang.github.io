@@ -1,6 +1,11 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-zh-CN-dark.svg"><img src="assets/hero-zh-CN-light.svg" alt="王治凯。一段终端会话，显示简短的自我介绍：台北；用 Python 与 TypeScript 做让人能自己检查主张的小工具；寻找软件与 AI 实习。" width="100%"></picture>
 
-<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>简体中文</b> &nbsp;│&nbsp; <a href="https://chih-kai-wang.github.io/?lang=zh-Hans">作品集</a> · <a href="https://chih-kai-wang.github.io/Chih-Kai-Wang-CV.pdf">简历 PDF</a> · <a href="mailto:f0909172434@gmail.com">Email</a></p>
+<p><a href="README.md">English</a> · <a href="README.zh-TW.md">繁體中文</a> · <b>简体中文</b> &nbsp;│&nbsp; <a href="https://chih-kai-wang.github.io/?lang=zh-Hant">作品集</a> · <a href="https://chih-kai-wang.github.io/Chih-Kai-Wang-CV-zh.pdf">简历 PDF</a> · <a href="mailto:f0909172434@gmail.com">Email</a></p>
+
+## 竞赛成绩
+
+- **[Kaggle 银牌，ARC Prize 2026（ARC-AGI-2）](https://github.com/Chih-Kai-Wang/arc-agi-2-silver-v13-progsynth)** — 3,543 队中第 152 名（前 4.29%），单人参赛。4B 模型针对每一题当场训练，27B 模型写程序解题；加入第二路后，私榜分数是 29.17，只有第一路是 20.00。
+- **[SAIR 数学蒸馏挑战赛，第二阶段](https://github.com/Chih-Kai-Wang/sair-stage2-proof-press)** — 2026 年 10 月 4 日公布的官方主榜上，294 队中第 14 名，200 题答对 193 题，与同分队伍并列。每个答案都是 Lean 检查过的证明，或一个有限反例。
 
 ## 精选作品
 
@@ -42,36 +47,42 @@
 
 **`01` 设定框架。** 我先写下问题、它的边界，以及做到什么才算完成：哪些测试、哪个重播、哪个哈希。
 
-**`02` 运行。** Claude Code 与 Codex（包括 Codex Cloud）在我审阅的分支上写大部分的程序、测试与文档。这些 repo 里大多数的程序行是 agent 打出来的；里面每一个主张都由我负责。
+**`02` 运行。** Claude Code 与 Codex（包括 Codex Cloud）写大部分的程序、测试与文档。不同家族的模型互相审查，再以大量测试确认成果运作正常。这些 repo 里大多数的程序行是 agent 打出来的；里面每一个主张都由我负责。
 
 **`03` 决定。** 决定的是证据，不是信心：测试、独立的重播检查器、内容哈希。不如预期的结果和如预期的结果一样，用同样的标准公开。
 
-这个网站和 GitHub 个人页的 README 由同一份目录文件产生。两者一旦不一致，构建就会失败。
+这份个人页 README 由一份目录文件产生。两者一旦不一致，构建就会失败。
 
-## 近况 · 2026 年 11 月
+## 近况 · 2026 年 12 月
 
-- 发布 agentconf-audit，对 AI agent 设置档做静态安全审核，并用它收紧了自己的 Codex 与 Claude Code 设置。
-- 发布三件完全以程序完成的作品：卜 ORACLE、病名为AI、world.execute(me)。
-- 用官方流程重跑 Goedel-Prover-V2-8B 的 miniF2F：201/244，论文为 84.6%；数据集不一致已回报上游。
-- 把 RuleDiff 的负面结果冻结成技术报告；RuleShift-Web 的论文尚未投稿。
-- 两个上游修正已合并：DeepSeek Harness Desktop 与 dsh-engram。
+- 正在找软件工程或 AI 实习。
+- 正在参加 Santa 2026、Google 可验证量子电路编译与 Physical-Engineering's Last Exam。
+- ARC Prize 2026 结束，拿到 Kaggle 银牌。
+- tw-media-lean 完成 2026 地方选举的观察，累计评分 561,173 篇报导。
 - 通过 ProofWeave 与 SAIR 学 Lean 4 与 Mathlib。
 
 ## 已合并的上游贡献
 
+- [HKUDS/DeepTutor#2869](https://github.com/HKUDS/DeepTutor/pull/2869) — 把补救结算绑定到课程证据 ID，不再绑路径版本。 <sub>2026-11-28</sub>
+- [HKUDS/DeepTutor#2866](https://github.com/HKUDS/DeepTutor/pull/2866) — 遇到无法辨识的选项时，停止同一轮内的重复评分。 <sub>2026-11-28</sub>
+- [cshariq/Sapphire#207](https://github.com/cshariq/Sapphire/pull/207) — 在受限的固件上改用 macOS 原生充电上限，不再切断供电。 <sub>2026-10-21</sub>
+- [cshariq/Sapphire#204](https://github.com/cshariq/Sapphire/pull/204) — 用户端断线或辅助程序结束时，恢复外部供电。 <sub>2026-10-19</sub>
+- [chasey-myagi/Sapphire#21](https://github.com/chasey-myagi/Sapphire/pull/21) — 加入繁体中文（台湾）界面。 <sub>2026-10-17</sub>
 - [dsh-tauri/deepseek-harness-desktop#740](https://github.com/dsh-tauri/deepseek-harness-desktop/pull/740) — 规范化符号链接的 worktree 路径，避免重建 worktree 时误判并删除未提交的修改。 <sub>2026-09-26</sub>
 - [kenz1117/dsh-engram#4](https://github.com/kenz1117/dsh-engram/pull/4) — 追溯旧数据库的宣称，加入保守的迁移。 <sub>2026-09-21</sub>
 - [EmiyaKatuz/Codex-Dream-Skin-Needy-Girl-Overdose#10](https://github.com/EmiyaKatuz/Codex-Dream-Skin-Needy-Girl-Overdose/pull/10) — 让 Windows 验证失败可区分：缩小原生窗口的降级判断，修正独立运行时的辅助模块加载。 <sub>2026-07-28</sub> · [案例](case-studies/windows-contribution.md)
 
 <details>
-<summary><b>其他作品</b> — 还有 11 笔记录</summary>
+<summary><b>其他作品</b> — 还有 14 笔记录</summary>
 
 **工具**
 
 - [Verified Search](https://github.com/Chih-Kai-Wang/dsh-plugin-verified-search) — Verified Search 是 DeepSeek Harness 的搜索插件。每一条引用都留下原文片段，证据不够的地方直接标出来，不用通顺的句子盖过去。verified_search 这个工具是稳定版，另外四个扩展工具还在实验阶段。插件有 250 个测试，目前只有作者自己验证过。 *v0.1.1, search stable, extensions experimental*
 - [Second Agent Kit](https://github.com/Chih-Kai-Wang/dsh-second-agent-kit) — Second Agent Kit 是一组让 DeepSeek Harness 在 macOS 上跑得更安全的修补：shell 进程用 Seatbelt 关起来、每回合的输入调用次数有上限、每个项目有自己的记忆，不会读到别的项目。README 列出它还没补上的缺口。它不是给 agent 用的通用防火墙。 *v0.1.4, macOS only, parts experimental*
 - [DSH Architecture Lab](https://github.com/Chih-Kai-Wang/dsh-architecture-lab) — DSH Architecture Lab 在隔离环境（Lima 虚拟机或 Seatbelt 沙箱）里跑 DeepSeek Harness 的记忆与规划实验，由外部评判替每次运行打分，并计算花了多少钱。它是开发预览，有 85 个测试。目前的结果只来自一个小型修复任务，还不足以下任何结论。 *v0.1.0-dev.9, development preview*
-- [agentconf-audit](https://github.com/Chih-Kai-Wang/agentconf-audit) — agentconf-audit 读 AI coding agent 的设置档（Claude Code、Claude Desktop、MCP server、Codex），指出那些把权力交得太多的设置：不设限的 shell 允许清单、关掉的审批、每次启动都重新下载的未钉版套件、直接写进文件的凭证、对整个文件系统的信任。它有 21 条规则，每条都写明理由，也写明自己看不到什么。每个发现都指出确切的 key、附上屏蔽过的片段；报告带一个 SHA-256，verify 指令可以重算。72 个测试、10 组合成 fixture 与冻结的预期报告、零运行期依赖。它不读 hook 脚本、不连 MCP server，目前也只有我自己审过。 *v0.1.0, static analysis only*
+- [agentconf-audit](https://github.com/Chih-Kai-Wang/agentconf-audit) — agentconf-audit 读 AI coding agent 的设置档（Claude Code、Claude Desktop、MCP server、Codex），指出那些把权力交得太多的设置：不设限的 shell 允许清单、关掉的审批、每次启动都重新下载的未钉版套件、直接写进文件的凭证、对整个文件系统的信任。它有 21 条规则，每条都写明理由，也写明自己看不到什么。每个发现都指出确切的 key、附上屏蔽过的片段；报告带一个 SHA-256，verify 指令可以重算。72 个测试、10 组合成 fixture 与冻结的预期报告、零运行期依赖。它不读 hook 脚本、不连 MCP server，目前还没有外部的人审过。 *v0.1.0, static analysis only*
+- [NativeRead](https://github.com/Chih-Kai-Wang/native-read) — 翻译网页、PDF、代码注解与图片里的文字，同时保留原本的字体与版面。有浏览器扩展功能，也有 iOS、macOS 与 Android 版。用你自己的模型密钥，逐段串流译文。 *v2.9.2*
+- [elfcalc](https://github.com/Chih-Kai-Wang/elfcalc) — Kaggle Santa 2026 题目的精确重播引擎，用 Rust 写成，也编译成 WebAssembly。约 10 毫秒检查完整份提交，并能在浏览器里一步步看程序怎么算。 *v0.1*
 
 **研究**
 
@@ -79,6 +90,7 @@
 - [RuleShift](https://github.com/Chih-Kai-Wang/ruleshift) — RuleShift 是一个小而完全确定性的零售世界：agent 处理退货、出货与地址变更，脚下的规则却不断在改。我用它比较五种记忆策略，共 800 组配对任务。这次先导实验里，最简单的纯检索和复杂策略表现一样好（160 题中 153 题），成本更低。全部在本机用固定的 4-bit 模型运行，可以精确重播。 *research pilot, 800 paired tasks*
 - [RuleShift-Web](https://github.com/Chih-Kai-Wang/ruleshift-web) — RuleShift-Web 把同一个问题搬到网站政策上：agent 被告知的政策改了，它的记忆跟得上吗？工作台里有 3,200 次模型运行与 1,600 次对照运行，全部可以从保存的证据重播。完全不用语言模型的控制器，在保留矩阵上赢过两个模型。论文是草稿，尚未投稿也未经审查。 *research snapshot, not yet submitted*
 - [Charlie Alpha 4B](https://github.com/Chih-Kai-Wang/Charlie-Alpha-4B) — Charlie Alpha 4B 是 Qwen3.5-4B 的微调版，用 MLX 在本机运行，用途是替问题挑合适的统计程序。它在我自己的模拟基准上有进步（DGP-Regret −34%），在两个公开基准 P-Bench 与 StatQA 上没有。两种结果一起公开。 *v0.3.0, experimental, mixed results*
+- [tw-media-lean](https://github.com/Chih-Kai-Wang/tw-media-lean) — 量测 13 家台湾新闻媒体在 2012 至 2026 年间的政治报导语气。语言模型先标注约 1.4 万篇，再训练小模型接手，至今处理 561,173 篇，方法与检验全部公开。 *observation closed December 2026*
 
 **学习**
 
