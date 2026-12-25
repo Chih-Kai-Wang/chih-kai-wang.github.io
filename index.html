@@ -81,6 +81,13 @@ canvas{display:block;width:100%;aspect-ratio:1}
 .res h2{grid-column:1/-1;font-size:clamp(30px,4vw,52px)}
 .res .txt p+p{margin-top:12px}.field{width:100%;aspect-ratio:auto;height:clamp(300px,36vw,500px)}
 #slope{width:100%;height:270px;display:block;font-size:15px}
+.crowd{margin-top:clamp(72px,9vw,140px)}.crowd h2{font-size:clamp(26px,2.9vw,38px)}
+.crowd .strip{position:relative;padding-top:clamp(112px,12vw,168px);margin-top:26px}.crowd canvas{display:block;width:100%}
+.crowd canvas{height:clamp(170px,20vw,290px)}
+.flag{--n:clamp(72px,9vw,124px);position:absolute;top:calc(var(--n)*.94);bottom:0;left:3.25%;width:2px;background:#ff8a66;color:#ff8a66}
+.flag b{position:absolute;bottom:100%;left:-.04em;padding-bottom:.06em;white-space:nowrap;font-size:var(--n);font-weight:800;line-height:.86;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.crowd .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 6vw;margin-top:26px;align-items:start}.crowd .of{font-size:clamp(20px,2vw,27px);line-height:1.35}
+@media(max-width:700px){.crowd .cols{grid-template-columns:minmax(0,1fr)}}
 .links{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}.links a{line-height:44px}
 .live{border-top:1px solid var(--line);margin-top:clamp(56px,7vw,100px);padding-top:26px;font-size:18px;max-width:none}
 @media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}.res .field{order:1}.res .txt{order:2}.res #slope,.res .src{order:3}}
@@ -103,6 +110,13 @@ canvas{display:block;width:100%;aspect-ratio:1}
 <p><span class="z">我的求解器先搜尋候選答案，只有通過 Lean 檢查才算數。</span><span class="e">My solver searches for candidate answers and keeps only those that Lean accepts.</span></p></div>
 <div class="src"><p style="color:var(--soft)"><span class="z">名次取自 2026 年 10 月 4 日公布的官方主榜，與同分隊伍並列。我交了四份求解器，都是 193 分，這是排名最前的一份。</span><span class="e">Rank from the official main leaderboard published 4 October 2026, tied with other teams on the same score. I entered four solvers, all on 193; this is the highest placed.</span></p>
 <div class="links"><a href="https://github.com/Chih-Kai-Wang/sair-stage2-proof-press"><span class="z">程式碼與論文</span><span class="e">Code and paper</span></a><a href="https://chih-kai-wang.github.io/sair-stage2-proof-press/"><span class="z">互動網站</span><span class="e">Interactive site</span></a></div></div>
+</article>
+<article class="crowd">
+<h2><span class="z">The Leap 期貨模擬交易賽</span><span class="e">The Leap, futures paper trading</span></h2>
+<div class="strip"><canvas role="img" aria-label="231,091 個點代表所有參賽者，前 7,510 個亮起 / 231,091 dots, the first 7,510 lit"></canvas><div class="flag"><b class="d">7,510</b></div></div>
+<div class="cols"><p class="of d"><span class="z">231,091 人中第 7,510 名，前 3.25%</span><span class="e">7,510th of 231,091 traders, top 3.25%</span></p>
+<div><p><span class="z">TradingView 與 CME Group 在 2026 年 11 月至 12 月合辦，用模擬資金交易期貨。名次看的是報酬除以最大回撤，不只看賺多少。我的報酬是 +1.60%，最大回撤 0.80%。</span><span class="e">Run by TradingView with CME Group in November and December 2026, trading futures with virtual money. Ranking is return divided by maximum drawdown, not return alone. I returned +1.60% with a 0.80% drawdown.</span></p>
+<div class="links"><a href="https://www.tradingview.com/the-leap/cme-group-november-2026/"><span class="z">比賽頁面與規則</span><span class="e">Contest page and rules</span></a></div></div></div>
 </article>
 <p class="live"><span class="z">目前參加中：Santa 2026、Google 可驗證量子電路編譯、Physical-Engineering’s Last Exam。</span><span class="e">Competing now: Santa 2026, Google verifiable quantum circuit compilation, Physical-Engineering’s Last Exam.</span></p>
 </div></section>
@@ -222,8 +236,27 @@ const field=(cv,rank,of,k)=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)retu
     c.beginPath();c.arc(x,y,near?r*1.45:win&&k>=1?r*1.35:r,0,6.2832);c.fill()}};
 const ranks=[...document.querySelectorAll('.res')].map(a=>({cv:a.querySelector('.field'),n:a.querySelector('.n'),rank:+a.dataset.rank,of:+a.dataset.of,a}));
 const climb=o=>{let t0=0;const D=2600;jobs.add(t=>{t0||=t;const x=Math.min(1,(t-t0)/D),k=x>=1?1:1-(1-x)**4;o.n.textContent=Math.round(o.of-(o.of-o.rank)*k).toLocaleString('en');o.n.style.fontSize=o.of>999&&x<1&&o.of-(o.of-o.rank)*k>999?'.62em':'';field(o.cv,o.rank,o.of,k);if(o.rank===152)slope(1-(1-x)**3);return x<1});wake()};
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);climb(ranks.find(o=>o.cv===e.target))}},{threshold:.35});
-const still=()=>{ranks.forEach(o=>field(o.cv,o.rank,o.of,1));slope()};
+/* starts each rank animation once, when it is on screen */
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);e.target===crowd?march():climb(ranks.find(o=>o.cv===e.target))}},{threshold:.35});
+
+// ---------- the crowd: 231,091 people, one speck each, woven into a guilloche ribbon. Left to right is best to last; the flag walks in from last place ----------
+const crowd=$('.crowd canvas'),flag=$('.flag'),count=$('.flag b'),ALL=231091,ME=7510;let sheets;
+const people=()=>{const w=crowd.clientWidth,h=crowd.clientHeight;if(!w)return;
+  const W=Math.round(w*dpr),H=Math.round(h*dpr),S=w<600?26:44,turns=Math.max(3,w/h*1.05),ink=new Float32Array(W*H),gain=Math.min(1.2,W*S/ALL*1.25);
+  for(let i=0;i<ALL;i++){const f=i/ALL,x=f*(W-2),th=f*turns*6.28319,y=H/2+(H/2-3)*(.62+.38*Math.cos(th*.5+.6))*Math.sin(th+(i%S)/S*6.28319+.9*Math.sin(th*.31)),X=x|0,Y=y|0,u=x-X,v=y-Y,q=Y*W+X;
+    ink[q]+=(1-u)*(1-v)*gain;ink[q+1]+=u*(1-v)*gain;ink[q+W]+=(1-u)*v*gain;ink[q+W+1]+=u*v*gain}
+  crowd.width=W;crowd.height=H;
+  sheets=[[255,138,102,255,2.4],[255,223,208,190,1],[255,223,208,58,1]].map(([r,g,b,a,m])=>{const im=new ImageData(W,H),d=im.data;
+    for(let q=0;q<ink.length;q++)if(ink[q]){d[q*4]=r;d[q*4+1]=g;d[q*4+2]=b;d[q*4+3]=a*Math.min(1,ink[q]*m)}
+    const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').putImageData(im,0,0);return c});sheets.w=W-2};
+const walk=k=>{if(!sheets||crowd.width!==Math.round(crowd.clientWidth*dpr))people();if(!sheets)return;
+  const c=crowd.getContext('2d'),{width:W,height:H}=crowd,at=ALL-(ALL-ME)*k,X=at/ALL*sheets.w,me=ME/ALL*sheets.w;
+  const put=(im,a,b)=>{const x=Math.round(a),n=Math.round(b)-x;if(n>0)c.drawImage(im,x,0,n,H,x,0,n,H)};
+  c.clearRect(0,0,W,H);put(sheets[0],0,k<1?0:me);put(sheets[2],k<1?0:me,Math.max(X,me));put(sheets[1],Math.max(X,me),W);
+  if(k<1)put(sheets[0],X,Math.min(W,X+W*.012));
+  flag.style.left=X/dpr+'px';count.style.transform=`translateX(${-100*(1-k)}%)`;count.textContent=Math.round(at).toLocaleString('en')};
+const march=()=>{let t0=0;jobs.add(t=>{t0||=t;const x=Math.min(1,(t-t0)/3400);walk(x>=1?1:1-(1-x)**4);return x<1});wake()};
+const still=()=>{ranks.forEach(o=>field(o.cv,o.rank,o.of,1));slope();walk(1)};
 
 const setL=(l,first)=>{const was=ORIG[L];L=l;root.dataset.l=l;root.lang=l==='z'?'zh-Hant':'en';if(first||ta.value===was)ta.value=ORIG[l];try{localStorage.setItem('ckw-lang',l)}catch{}still();show(first?2200:1100)};
 // ?lang=en or ?lang=zh-Hant wins, then the last choice, then the browser's language
@@ -236,7 +269,7 @@ ta.onfocus=()=>touched=1;ta.oninput=()=>show(600);ta.onkeydown=e=>{if(e.key==='E
 let sy=scrollY;const mv=()=>{const h=root.scrollHeight-innerHeight;mini.a=scrollY/Math.max(1,h)*9;if(!calm)mini.draw()};
 addEventListener('scroll',()=>{push=Math.max(-5,Math.min(5,push+(scrollY-sy)*.006));sy=scrollY;mv();wake()},{passive:true});
 const boot=()=>{setL(saved,1);projects.forEach(s=>s.draw());
-  if(!calm){ranks.forEach(o=>io.observe(o.cv));   // once, show what a one-letter change does
+  if(!calm){ranks.forEach(o=>io.observe(o.cv));io.observe(crowd);   // once, show what a one-letter change does
     setTimeout(()=>{if(touched||scrollY>300)return;ta.value=SLIP[L];show(700);setTimeout(()=>{if(ta.value===SLIP[L]&&!touched){ta.value=ORIG[L];show(900)}},2600)},4200)}};
 boot();
 const redraw=()=>{seals.forEach(s=>{s.dirty=1;s.draw()});still();fit()};
