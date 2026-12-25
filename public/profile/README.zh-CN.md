@@ -14,6 +14,8 @@
 - **[Kaggle 银牌，ARC Prize 2026（ARC-AGI-2）](https://github.com/Chih-Kai-Wang/arc-agi-2-silver-v13-progsynth)**：3,543 队中第 152 名（前 4.29%），单人参赛。4B 模型针对每一题当场训练，27B 模型写程序解题；加入第二路后，私榜分数是 29.17，只有第一路是 20.00。
 - **[SAIR 数学蒸馏挑战赛，第二阶段](https://github.com/Chih-Kai-Wang/sair-stage2-proof-press)**：2026 年 10 月 4 日公布的官方主榜上，294 队中第 14 名，200 题答对 193 题，与同分队伍并列。每个答案都是 Lean 检查过的证明，或一个有限反例。
 
+另外，在 [TradingView The Leap](https://www.tradingview.com/the-leap/cme-group-november-2026/)（CME Group 期货模拟交易赛）231,091 人中排第 7,510 名，前 3.25%；报酬 +1.60%，最大回撤 0.80%。
+
 目前参赛中：Santa 2026、Google Quantum AI 可验证量子电路编译、Physical-Engineering's Last Exam。
 
 ## 项目

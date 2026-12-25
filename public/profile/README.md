@@ -14,6 +14,8 @@ I'm a mathematics undergraduate at National Taipei University of Education, grad
 - **[Kaggle silver medal, ARC Prize 2026 (ARC-AGI-2)](https://github.com/Chih-Kai-Wang/arc-agi-2-silver-v13-progsynth)**: 152nd of 3,543 teams (top 4.29%), solo. A 4B model trains on each puzzle at test time and a 27B model writes programs; adding the second channel scored 29.17 on the private leaderboard against 20.00 without it.
 - **[SAIR Mathematics Distillation Challenge, Stage 2](https://github.com/Chih-Kai-Wang/sair-stage2-proof-press)**: 14th of 294 teams on the main leaderboard published 4 October 2026, tied with others on 193 of 200. Every answer is a Lean-checked proof or a finite counterexample.
 
+Also 7,510th of 231,091 (top 3.25%) in [TradingView's The Leap](https://www.tradingview.com/the-leap/cme-group-november-2026/), a CME Group futures paper-trading contest: +1.60% return with a 0.80% maximum drawdown.
+
 Now competing in Santa 2026, Google Quantum AI's verifiable circuit compilation and Physical-Engineering's Last Exam.
 
 ## Projects
