@@ -56,24 +56,26 @@ m=lambda x:f'<div class="m">{x}</div>'
 L=lambda t,r:f'<a href="{G}{r}">{t}</a>'
 P=lambda t,u:f'<a href="https://github.com/{u}">{t}</a>'
 en=dict(lang='en',title='Chih-Kai Wang - Resume',h1='Chih-Kai Wang <small>王治凱</small>',loc='<a>Taipei</a>',
- sum='Mathematics undergraduate who builds AI tools in Python and TypeScript. Kaggle silver medallist, top 5% in the SAIR mathematics challenge. <b>Seeking a software engineering or AI internship.</b>',
+ sum='Mathematics undergraduate building AI tools in Python and TypeScript. Kaggle silver medallist. <b>Seeking a software engineering or AI internship.</b>',
  s=[('Competitions',[
-  (n('152','of 3,543, top 4.29%<br>Oct to Nov 2026, solo'),L('ARC Prize 2026 (ARC-AGI-2), Kaggle silver medal','arc-agi-2-silver-v13-progsynth'),['Trained a 4B model on each puzzle at test time and had a 27B model write programs, keeping only those that reproduced every example.','Program synthesis lifted the private score from 20.00 to 29.17.','Picked final entries by a preregistered noise rule, which rejected a run that scored higher in public but fell to 27.78 in private.']),
-  (n('14','of 294 teams, tied<br>2026, main board'),L('SAIR Mathematics Distillation Challenge, Stage 2','sair-stage2-proof-press'),['Built a solver that decides whether one equation implies another, returning a Lean-checked proof or a finite counterexample.','Solved 193 of 200 evaluation problems and all 1,669 released ones, the latter with no model calls.'])]),
+  (n('152','of 3,543, top 4.29%<br>Oct to Nov 2026, solo'),L('ARC Prize 2026 (ARC-AGI-2), Kaggle silver medal','arc-agi-2-silver-v13-progsynth'),['Trained a 4B model on each puzzle at test time and had a 27B model write programs, keeping only those that reproduced every example.','Program synthesis lifted the private score from 20.00 to 29.17.','Chose the final entries by a noise rule registered in advance.']),
+  (n('14','of 294 teams, tied<br>2026, main board'),L('SAIR Mathematics Distillation Challenge, Stage 2','sair-stage2-proof-press'),['Built a solver that decides whether one equation implies another, returning a Lean-checked proof or a finite counterexample.','Solved 193 of 200 evaluation problems and all 1,669 released ones, the latter with no model calls.']),
+  (m('Nov to Dec 2026'),'<a href="https://www.tradingview.com/the-leap/cme-group-november-2026/">TradingView The Leap, CME Group futures paper trading</a>',['7,510th of 231,091 (top 3.25%); +1.60% return, 0.80% drawdown.'])]),
  ('Projects',[
   (m('TypeScript, Node.js<br>On npm and GitHub'),L('HonestCI','honest-ci'),['Blocks CI runs that pass without running the expected tests, by checking that reports exist, are fresh and match a trusted test count.']),
   (m('JavaScript<br>Browser, iOS, Android'),L('NativeRead','native-read'),['Translates web pages, PDFs and text in images while keeping the original layout, streaming from 32 preset model providers.']),
   (m('Python, NLP study'),L('tw-media-lean','tw-media-lean'),['Scored the tone of 561,173 news articles from 13 outlets with a small model trained on about 14,000 LLM labels.','Its results match the LLM’s with a rank correlation of 0.96.']),
-  (m('Rust, WebAssembly'),L('elfcalc','elfcalc'),['Checks a 1,000-program Kaggle submission in about 10 ms, with a step-by-step browser playground.'])]),
+  (m('Rust, WebAssembly'),L('elfcalc','elfcalc'),['Checks a 1,000-program Kaggle submission in about 10 ms, also in the browser.'])]),
  ('Open source, education and skills',[
   (m('8 pull requests merged'),'Contributor',f'<p>{P("DeepTutor","HKUDS/DeepTutor/pull/2869")}, {P("Sapphire","cshariq/Sapphire/pull/207")}, {P("DeepSeek Harness Desktop","dsh-tauri/deepseek-harness-desktop/pull/740")} and others, including a fix that stopped uncommitted work from being deleted.</p>'),
   (m('Expected 2028'),'National Taipei University of Education','<p>B.S., Mathematics Division, Dept. of Mathematics and Information Education</p>'),
-  (m('Skills'),'Python, TypeScript, JavaScript, Bash','<p>GitHub Actions, pytest, Vitest, MLX; learning Lean 4. Built with Claude Code and Codex, cross-reviewed by models from different families, and heavily tested.</p>')])])
+  (m('Skills'),'Python, TypeScript, JavaScript, Bash','<p>GitHub Actions, pytest, Vitest, MLX; learning Lean 4. Built with Claude Code and Codex, cross-reviewed by different model families, heavily tested.</p>')])])
 zh=dict(lang='zh-Hant',title='王治凱 - 履歷',h1='王治凱 <small>Chih-Kai Wang</small>',loc='<a>台北</a>',css='body{line-height:1.46}',
  sum='數學系學生，用 Python 與 TypeScript 開發 AI 工具。Kaggle 銀牌，SAIR 數學競賽前 5%。<b>尋找軟體工程或 AI 實習。</b>',
  s=[('競賽',[
   (n('152','3,543 隊，前 4.29%<br>2026 年 10 至 11 月'),L('ARC Prize 2026（ARC-AGI-2），Kaggle 銀牌','arc-agi-2-silver-v13-progsynth'),['單人參賽。讓 4B 模型針對每一題當場訓練，再由 27B 模型寫程式解題，只採用能重現所有範例的程式。','加入程式合成後，私榜分數從 20.00 提高到 29.17。','依預先登錄的雜訊規則挑選最終提交，排除了一個公榜較高、私榜卻掉到 27.78 的版本。']),
-  (n('14','294 隊，同分並列<br>2026 年，官方主榜'),L('SAIR 數學蒸餾挑戰賽，第二階段','sair-stage2-proof-press'),['開發求解器，判斷一條等式能否推出另一條，並附上 Lean 檢查過的證明或有限反例。','正式評測 200 題答對 193 題；1,669 題公開題全數通過，過程沒有呼叫模型。'])]),
+  (n('14','294 隊，同分並列<br>2026 年，官方主榜'),L('SAIR 數學蒸餾挑戰賽，第二階段','sair-stage2-proof-press'),['開發求解器，判斷一條等式能否推出另一條，並附上 Lean 檢查過的證明或有限反例。','正式評測 200 題答對 193 題；1,669 題公開題全數通過，過程沒有呼叫模型。']),
+  (m('2026 年 11 至 12 月'),'<a href="https://www.tradingview.com/the-leap/cme-group-november-2026/">TradingView The Leap，CME Group 期貨模擬交易賽</a>',['231,091 人中第 7,510 名，前 3.25%。名次以報酬除以最大回撤計算，報酬 +1.60%，最大回撤 0.80%。'])]),
  ('專案',[
   (m('TypeScript、Node.js<br>已上架 npm'),L('HonestCI','honest-ci'),['擋下「沒跑到預期測試卻通過」的 CI：檢查測試報告是否存在、是否為這次產生，測試數是否低於可信基線。']),
   (m('JavaScript<br>瀏覽器、iOS、Android'),L('NativeRead','native-read'),['翻譯網頁、PDF 與圖片裡的文字，保留原本版面，逐段串流譯文，內建 32 組模型服務設定。']),

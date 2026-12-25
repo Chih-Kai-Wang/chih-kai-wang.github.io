@@ -15,7 +15,7 @@ const both = (v, where) => { for (const l of ['en', 'zh']) if (!v?.[l]?.length) 
 const https = (url, where) => { if (url !== undefined && !/^https:\/\/\S+$/.test(url)) fail(`${where} must be an https URL`); };
 const slug = (p) => p.repo.split('/').at(-1);
 if (schemaVersion !== 2) fail('schemaVersion must be 2');
-for (const key of ['intro', 'now', 'method']) both(profile[key], `profile.${key}`);
+for (const key of ['intro', 'also', 'now', 'method']) both(profile[key], `profile.${key}`);
 for (const x of profile.results) { both(x.title, x.id); both(x.body, x.id); both(x.card, `${x.id}.card`); https(x.url, x.id); }
 for (const c of profile.contributions) { both(c.title, c.url); https(c.url, c.repo); if (!/^\d{4}-\d{2}-\d{2}$/.test(c.merged)) fail(`${c.url} merged date`); }
 for (const p of projects) {
@@ -49,7 +49,7 @@ function readme(loc) {
   groups.push(`**${s.failed}**\n\n${projects.filter((p) => p.negative).map((p) => `- [${p.name}](${p.repo})${s.sep}${p.negative[L]}`).join('\n')}`);
   const body = [
     profile.intro[L],
-    `## ${s.results}\n\n<p>\n${profile.results.map((x) => image(x.id, x.url, x.title[L])).join('\n')}\n</p>\n\n${profile.results.map((x) => `- **[${x.title[L]}](${x.url})**${s.sep}${x.body[L]}`).join('\n')}\n\n${profile.now[L]}`,
+    `## ${s.results}\n\n<p>\n${profile.results.map((x) => image(x.id, x.url, x.title[L])).join('\n')}\n</p>\n\n${profile.results.map((x) => `- **[${x.title[L]}](${x.url})**${s.sep}${x.body[L]}`).join('\n')}\n\n${profile.also[L]}\n\n${profile.now[L]}`,
     `## ${s.work}\n\n<p>\n${pinned.map((p) => image(slug(p), p.live ?? p.repo, `${p.name}${s.sep}${p.short[L]}`)).join('\n')}\n</p>\n\n${pinned.map((p) => `- **[${p.name}](${p.repo})**${L === 'en' ? ` (${p.tech})` : `（${p.tech.replace(', ', '、')}）`}${s.sep}${p.short[L]}`).join('\n')}`,
     `## ${s.how}\n\n${profile.method[L]}`,
     `## ${s.merged}\n\n${profile.contributions.map((c) => `- [${c.repo}#${c.url.split('/').at(-1)}](${c.url})${s.sep}${c.title[L]}`).join('\n')}`,

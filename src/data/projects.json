@@ -61,6 +61,10 @@
         }
       }
     ],
+    "also": {
+      "en": "Also 7,510th of 231,091 (top 3.25%) in [TradingView's The Leap](https://www.tradingview.com/the-leap/cme-group-november-2026/), a CME Group futures paper-trading contest: +1.60% return with a 0.80% maximum drawdown.",
+      "zh": "另外，在 [TradingView The Leap](https://www.tradingview.com/the-leap/cme-group-november-2026/)（CME Group 期貨模擬交易賽）231,091 人中排第 7,510 名，前 3.25%；報酬 +1.60%，最大回撤 0.80%。"
+    },
     "now": {
       "en": "Now competing in Santa 2026, Google Quantum AI's verifiable circuit compilation and Physical-Engineering's Last Exam.",
       "zh": "目前參賽中：Santa 2026、Google Quantum AI 可驗證量子電路編譯、Physical-Engineering's Last Exam。"
